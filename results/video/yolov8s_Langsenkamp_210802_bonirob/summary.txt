@@ -1,0 +1,6 @@
+weights: runs\compare\main\yolov8s\weights\best.pt
+source: D:\dataset\CornWeed\video\Langsenkamp_210802_bonirob.mp4 (1510 frames)  imgsz=640 conf=0.25 device=0
+model FPS (pre+inf+post): 171.8  (mean 5.82 ms)
+pipeline FPS (incl. drawing/writing): 108.5
+weeds: count/frame mean 31.0 (std 16.3, min 0, max 69), frames with 0 = 105, mean conf 0.501, mean |frame-to-frame change| 5.2
+maize: count/frame mean 3.1 (std 1.3, min 0, max 9), frames with 0 = 69, mean conf 0.622, mean |frame-to-frame change| 0.9

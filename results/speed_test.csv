@@ -1,0 +1,4 @@
+﻿model,params(M),preprocess(ms),inference(ms),postprocess(ms),total(ms),total_std(ms),FPS
+yolov8s,11.14,0.67,6.23,1.2,8.09,2.82,123.6
+yolo11s,9.43,0.77,7.1,1.1,8.96,2.33,111.6
+yolo26s,9.95,0.73,7.62,1.07,9.42,1.98,106.2

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CornWeed UI 화면 구성 예시</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{--surface-1:#f6f5f1;--surface-2:#ffffff;--border:rgba(0,0,0,.12);--border-strong:rgba(0,0,0,.25);--text-primary:#1f1e1d;--text-secondary:#6b6a66;--radius:8px}
+body{margin:0;padding:32px 16px;background:#ecebe6;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--text-primary)}
+.win{max-width:960px;margin:0 auto;background:var(--surface-1);border-radius:12px;border:1px solid var(--border);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--border);font-size:14px;color:var(--text-secondary)}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--border-strong)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;padding:14px}
+.video{position:relative;aspect-ratio:4/3;border-radius:var(--radius);background:#b7ab98;overflow:hidden}
+.bx{position:absolute;border:2px solid #EF9F27;border-radius:2px}
+.mz{position:absolute;border:2px solid #378ADD;border-radius:2px}
+.leaf{position:absolute;border-radius:50%;background:#7a9a4a}
+.card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.lbl{font-size:13px;color:var(--text-secondary);margin:0}
+.num{font-size:26px;font-weight:600;margin:4px 0 0}
+.side{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:flex;align-items:center;gap:10px;padding:0 14px 14px}
+button{font:inherit;font-size:14px;background:transparent;border:1px solid var(--border-strong);border-radius:var(--radius);padding:6px 12px;cursor:pointer;color:var(--text-primary)}
+button:hover{background:var(--surface-2)}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;margin-top:8px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+input[type=range]{accent-color:#378ADD}
+@media (max-width:700px){.body{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:8px">CornWeed 잡초 탐지</span><span style="margin-left:auto;font-size:13px">demo_0727.mp4 · 640x480 · 10 fps</span></div>
+  <div class="body">
+    <div class="video" id="video"></div>
+    <div class="side">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="card"><p class="lbl"><span class="sw" style="background:#EF9F27"></span> 잡초</p><p class="num" id="nW">0</p></div>
+        <div class="card"><p class="lbl"><span class="sw" style="background:#378ADD"></span> 옥수수</p><p class="num">3</p></div>
+      </div>
+      <div class="card"><p class="lbl">처리 속도</p><p class="num">165 <span style="font-size:14px;color:var(--text-secondary);font-weight:400">FPS · 6.1 ms</span></p></div>
+      <div class="card">
+        <p class="lbl" style="display:flex;justify-content:space-between">신뢰도 기준 <span id="cOut" style="color:var(--text-primary);font-weight:600">0.25</span></p>
+        <input type="range" id="conf" min="0.05" max="0.6" step="0.05" value="0.25" style="width:100%;margin-top:8px">
+        <label class="chk"><input type="checkbox" id="sW" checked> 잡초 표시</label>
+        <label class="chk"><input type="checkbox" id="sM" checked> 옥수수 표시</label>
+      </div>
+      <div class="card">
+        <p class="lbl">잡초 수 (최근 30초)</p>
+        <svg viewBox="0 0 176 50" style="width:100%;height:60px;margin-top:6px" aria-hidden="true">
+          <polyline fill="none" stroke="#EF9F27" stroke-width="1.5" points="0,30 8,26 16,28 24,22 32,24 40,18 48,20 56,25 64,21 72,17 80,19 88,14 96,18 104,22 112,20 120,16 128,19 136,23 144,21 152,18 160,20 168,17 176,19"/>
+          <line x1="0" y1="49.5" x2="176" y2="49.5" stroke="rgba(0,0,0,.12)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button><i class="ti ti-folder"></i> 파일 열기</button>
+    <button id="play" aria-label="재생/일시정지"><i class="ti ti-player-pause"></i></button>
+    <input type="range" min="0" max="72" value="23" step="1" style="flex:1">
+    <span style="font-size:13px;color:var(--text-secondary)">0:23 / 1:12</span>
+  </div>
+</div>
+<p style="max-width:960px;margin:12px auto 0;font-size:13px;color:#6b6a66">화면 구성 예시입니다. 영상 속 밭과 박스는 배치를 보여주기 위한 그림이며, 실제 앱에서는 detect.py 의 result["image"] 가 들어갑니다. 신뢰도 기준 슬라이더와 표시 체크박스는 움직여 볼 수 있습니다.</p>
+<script>
+const v=document.getElementById('video');
+let s=7;const R=()=>{s=(s*9301+49297)%233280;return s/233280};
+const maize=[[30,5,22,40],[52,35,26,44],[8,58,24,38]];
+maize.forEach(m=>{const d=document.createElement('div');d.className='mz';Object.assign(d.style,{left:m[0]+'%',top:m[1]+'%',width:m[2]+'%',height:m[3]+'%'});v.appendChild(d);
+for(let i=0;i<3;i++){const l=document.createElement('div');l.className='leaf';Object.assign(l.style,{left:(m[0]+m[2]*(.2+.25*i))+'%',top:(m[1]+m[3]*(.15+.25*i))+'%',width:'14%',height:'4%',background:'#5f8a3a',transform:'rotate('+(R()*80-40)+'deg)'});v.appendChild(l)}});
+const weeds=[];
+for(let i=0;i<60;i++){const w=2+R()*5,h=w*(0.9+R()*.4),x=R()*(97-w),y=R()*(96-h),c=+(0.05+Math.pow(R(),0.7)*0.9).toFixed(2);
+const l=document.createElement('div');l.className='leaf';Object.assign(l.style,{left:(x+w*.15)+'%',top:(y+h*.15)+'%',width:(w*.7)+'%',height:(h*.7)+'%'});v.appendChild(l);
+const b=document.createElement('div');b.className='bx';Object.assign(b.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});v.appendChild(b);weeds.push([b,c])}
+function upd(){const c=+document.getElementById('conf').value,sw=document.getElementById('sW').checked,sm=document.getElementById('sM').checked;
+let n=0;weeds.forEach(([b,k])=>{const on=k>=c;n+=on;b.style.display=on&&sw?'block':'none'});
+document.querySelectorAll('.mz').forEach(m=>m.style.display=sm?'block':'none');
+document.getElementById('cOut').textContent=c.toFixed(2);document.getElementById('nW').textContent=n}
+['conf','sW','sM'].forEach(id=>document.getElementById(id).addEventListener('input',upd));upd();
+const p=document.getElementById('play');p.onclick=()=>{const i=p.querySelector('i');i.className=i.className.includes('pause')?'ti ti-player-play':'ti ti-player-pause'};
+</script>
+</body>
+</html>

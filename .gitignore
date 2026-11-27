@@ -1,0 +1,32 @@
+# 가상환경 / 캐시
+.venv/
+__pycache__/
+*.pyc
+
+# COCO 사전학습 가중치 (Ultralytics 가 자동 다운로드)
+/weights/
+
+# 친구 전달용 묶음 (handoff/ 와 zip 은 저장소 내용과 중복)
+/handoff/
+/CornWeed_handoff.zip
+
+# 학습 로그 (진행 막대 출력이라 큼)
+/logs/
+
+# 발표 자료
+/presentation/
+
+# 학습 결과: 점검용 실행과 임시 폴더 제외
+runs/tmp/
+runs/compare/smoke/
+runs/aug/smoke/
+
+# 가중치는 최종 모델(YOLOv8s best.pt)만 올림
+runs/**/*.pt
+!runs/compare/main/yolov8s/weights/best.pt
+
+# 학습 배치 미리보기 이미지 (약 127MB)
+runs/**/*.jpg
+
+# 영상 (GitHub 파일 100MB 제한, 용량 큼)
+*.mp4

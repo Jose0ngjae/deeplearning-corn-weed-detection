@@ -1,0 +1,2 @@
+﻿model,precision,recall,mAP50,mAP50-95,AP50_weeds,AP50_maize
+yolov8s_aug,0.8386,0.8119,0.8438,0.5176,0.7447,0.943

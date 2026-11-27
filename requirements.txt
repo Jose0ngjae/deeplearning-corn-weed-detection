@@ -1,0 +1,8 @@
+﻿# CUDA 12.8 용 PyTorch 를 받기 위한 인덱스 (CPU 만 쓰면 이 줄과 +cu128 을 지우세요)
+--extra-index-url https://download.pytorch.org/whl/cu128
+numpy==2.4.6
+opencv-python==5.1.0.95
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+ultralytics==8.4.215
+matplotlib==3.11.2

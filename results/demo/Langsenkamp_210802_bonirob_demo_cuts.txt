@@ -1,0 +1,10 @@
+source: D:\dataset\CornWeed\video\Langsenkamp_210802_bonirob.mp4 (1510 frames, 10 fps)
+rule: weeds==0 or maize==0 in yolov8s or yolov8s_aug, pad 15, min keep 50
+kept 1042 frames (104 s, 69%), removed 468 frames
+
+removed segments (frame index, 0-based):
+    133 -   175  (  4.3 s)
+    485 -   589  ( 10.5 s)
+    773 -   917  ( 14.5 s)
+   1018 -  1141  ( 12.4 s)
+   1459 -  1509  (  5.1 s)
