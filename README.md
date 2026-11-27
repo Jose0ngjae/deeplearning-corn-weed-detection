@@ -88,7 +88,7 @@ results/                    분석 결과 표·그림 (아래 표 참고)
 | 3 | train/val/test 성능 (과적합 확인) | `eval_train_test.py` | `results/train_val_test_table.png` |
 | 4 | 잡초 mAP 가 낮은 이유 | `analyze_weed_errors.py`, `plot_map_vs_discovery.py` | `results/weed_errors/`, `map_vs_discovery.png` |
 | 5 | 놓치는 잡초·옥수수의 특징 | `analyze_misses.py` | `results/misses/` |
-| 6 | 오탐 박스 직접 확인 (100개) | `make_fp_gallery.py` | `results/fp_check_100/` |
+| 6 | 오탐·위치 어긋남 박스 직접 확인 | `make_fp_gallery.py`, `make_error_examples.py` | `results/fp_check_100/`, `results/loc_check/`, `results/weed_errors/examples_*.jpg` |
 | 7 | 입력 해상도 640 / 960 / 1280 | `train_compare.py`, `eval_weed_recall.py`, `visualize_imgsz.py` | `runs/compare/img*/`, `results/sample/` |
 | 8 | 겹친 박스 후처리 필터 | `eval_containment_filter.py` | `results/label_check/` |
 | 9 | 처음 보는 날짜 영상 (08-02) | `make_video.py`, `video_infer.py` | `results/video/` (영상 파일 제외) |
@@ -122,6 +122,16 @@ results/                    분석 결과 표·그림 (아래 표 참고)
 - 같은 잡초에 박스를 여러 개 치는 것(과다 감지)은 mAP 를 거의 깎지 않습니다.
 - 정답 잡초 중 77.6% 는 박스까지 맞췄고, 13.9% 는 자리는 찾았지만 박스 단위가 달랐고, 8.5% 는 놓쳤습니다.
 - "배경 오탐" 100개를 직접 보니 **52개는 라벨에 빠진 실제 잡초**, 41개는 애매, 7개만 확실한 오탐이었습니다 (`results/fp_check_100/index.csv`).
+
+각 예시는 왼쪽이 정답 라벨(파랑 잡초, 초록 옥수수, 흰 점선 = 예측 박스 자리), 오른쪽이 모델 예측(빨강 = 해당 박스)입니다.
+
+**배경 오탐 예시** — 위 두 줄은 정답 라벨에 빠진 실제 잡초를 모델이 찾은 경우, 아래 줄은 옥수수 잎을 잡초로 잘못 잡은 확실한 오탐입니다.
+
+![배경 오탐 예시](results/weed_errors/examples_fp.jpg)
+
+**위치 어긋남 예시** — 같은 잡초를 찾았지만, 박스가 정답보다 크거나 작아서 IoU 가 0.5 를 넘지 못해 오답 처리된 경우입니다. 잡초가 작아서 몇 픽셀 차이로도 기준을 넘지 못합니다.
+
+![위치 어긋남 예시](results/weed_errors/examples_loc.jpg)
 
 ### 5. 놓치는 경우
 - 10px 미만의 아주 작은 잡초 싹은 32% 를 놓침 (20px 이상은 약 5%)

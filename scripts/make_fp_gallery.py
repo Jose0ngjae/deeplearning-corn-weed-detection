@@ -6,6 +6,7 @@
 각 그림: 왼쪽 = 정답 라벨 (파랑 잡초, 초록 옥수수, 흰 점선 = 오탐 박스 위치)
          오른쪽 = 같은 자리 예측 (빨강 = 확인할 오탐 박스, 주황 = 다른 잡초 예측)
 출력: results/fp_check/NN_<이미지>.jpg, results/fp_check/index.csv (판정 칸은 직접 채우기)
+--kind 로 다른 오류 종류도 같은 방식으로 뽑는다 (예: --kind "위치 어긋남" --out results/loc_check).
 """
 import csv
 import random
@@ -42,6 +43,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=N)
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--kind", default="배경 오탐", help="배경 오탐 / 위치 어긋남 / 단위 차이 / 중복 / 클래스 혼동")
     a = ap.parse_args()
     N, OUT = a.n, Path(a.out)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -57,12 +59,12 @@ def main():
         pb, pc = r.boxes.xyxy.cpu().numpy()[k], r.boxes.conf.cpu().numpy()[k]
         o = np.argsort(-pc); pb, pc = pb[o], pc[o]
         kind, _ = classify(pb, g[0], g[1])
-        idx = [i for i, t in enumerate(kind) if t == "배경 오탐"]
+        idx = [i for i, t in enumerate(kind) if t == a.kind]
         if idx:
             pool.append((f, idx, pb, pc, g))
     random.seed(0)
     pick = random.sample(pool, min(N, len(pool)))
-    print(f"배경 오탐이 있는 이미지 {len(pool)}장 중 {len(pick)}장 선택")
+    print(f"{a.kind} 이 있는 이미지 {len(pool)}장 중 {len(pick)}장 선택")
 
     rows = []
     for n, (f, idx, pb, pc, g) in enumerate(sorted(pick, key=lambda x: x[0].name), 1):
